@@ -6,7 +6,7 @@
 Milvus speaks gRPC, not SQL. This package gives it a SQL *surface*: it parses and generates a
 SQL-like language covering collections, indexes, vector search, hybrid search and full-text search.
 It performs no I/O and holds no connection — it is a pure parser/generator. Executing MilvusQL
-against a real server is the job of the companion package `sqlalchemy-milvus`, which uses this one
+against a real server is the job of the companion package [`milvusql`](https://github.com/Callix-Tools/milvusql), which uses this one
 as its parser and translates the resulting AST into `pymilvus` calls.
 
 ```python
@@ -80,7 +80,7 @@ round-tripping the numbers through text risks precision loss.
 `:name` is the only spelling the language defines, but it is not the only one the *parser* accepts:
 sqlglot's anonymous `?` (`exp.Placeholder` with no name) and `@name` (`exp.Parameter`) both parse
 and are re-emitted verbatim, because refusing them would make several `read="postgres"` migrations
-unparseable one hop before anyone would look. Track B's cursor uses `paramstyle="named"`, so **a `?`
+unparseable one hop before anyone would look. `milvusql`'s cursor uses `paramstyle="named"`, so **a `?`
 in generated MilvusQL can never be bound** — see the rewrite step under *Migrating from pgvector*.
 
 ### Clause order is strict
@@ -153,7 +153,7 @@ lexed as the `SEARCH PARAMS` keyword. Quote it (`FROM "search" params`) to recov
 full-table-scan query — with no error, not even under `unsupported_level=ErrorLevel.RAISE`. This
 is not a bug we can fix from this package: those clauses live as extra keys on `Select.args`, and a
 foreign `Generator` (postgres's, the default one) simply never looks at keys it doesn't know about,
-so there is no unknown node to raise on — the modifier is just never visited. Track B (and any other
+so there is no unknown node to raise on — the modifier is just never visited. `milvusql` (and any other
 caller) must always pass `dialect="milvus"` explicitly when calling `.sql()`.
 
 ## Development
