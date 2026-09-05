@@ -6,7 +6,7 @@
 Milvus speaks gRPC, not SQL. This package gives it a SQL *surface*: it parses and generates a
 SQL-like language covering collections, indexes, vector search, hybrid search and full-text search.
 It performs no I/O and holds no connection — it is a pure parser/generator. Executing MilvusQL
-against a real server is the job of the companion package `sqlalchemy-milvus`, which uses this one
+against a real server is the job of the companion package [`milvusql`](https://github.com/Callix-Tools/milvusql), which uses this one
 as its parser and translates the resulting AST into `pymilvus` calls.
 
 ```python
